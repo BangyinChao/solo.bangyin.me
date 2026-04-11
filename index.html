@@ -1,369 +1,379 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>solo.bangyin.me | 邦印的分享、资源与博客</title>
-    <meta name="description" content="邦印的分享、公开资源与博客入口：记录思考、案例、公开资料与阶段性判断。">
-    <meta name="keywords" content="邦印,solo.bangyin.me,博客,公开资源,分享,案例,AI系统,跨境电商">
-    <style>
-        :root {
-            color-scheme: light;
-            --bg: #f4f0e8;
-            --card: rgba(255,255,255,0.94);
-            --text: #17212b;
-            --muted: #667085;
-            --line: rgba(23, 33, 43, 0.08);
-            --accent: #c8642d;
-            --accent-soft: #fff0e7;
-            --ink-soft: #eef2f6;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            font-family: "Iowan Old Style", "Palatino Linotype", "PingFang SC", serif;
-            color: var(--text);
-            line-height: 1.72;
-            background:
-                radial-gradient(circle at top, rgba(200,100,45,0.12), transparent 26%),
-                linear-gradient(180deg, #faf7f1 0%, var(--bg) 100%);
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .page {
-            max-width: 1080px;
-            margin: 0 auto;
-            padding: 28px 20px 72px;
-        }
-
-        .nav {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 16px;
-            margin-bottom: 20px;
-        }
-
-        .brand {
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 15px;
-            font-weight: 800;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-
-        .nav-link {
-            padding: 10px 14px;
-            border: 1px solid var(--line);
-            border-radius: 999px;
-            background: rgba(255,255,255,0.72);
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            color: #475467;
-        }
-
-        .hero,
-        .section {
-            border: 1px solid var(--line);
-            border-radius: 24px;
-            background: var(--card);
-            box-shadow: 0 22px 48px rgba(15, 23, 42, 0.08);
-        }
-
-        .hero {
-            padding: 34px 30px;
-            margin-bottom: 18px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            padding: 6px 12px;
-            border-radius: 999px;
-            background: var(--accent-soft);
-            color: #a24616;
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.04em;
-            margin-bottom: 18px;
-        }
-
-        h1 {
-            margin: 0 0 14px;
-            font-size: clamp(34px, 5vw, 58px);
-            line-height: 1.04;
-            letter-spacing: -0.04em;
-        }
-
-        .hero-copy {
-            max-width: 760px;
-            font-size: 20px;
-            color: #3b4654;
-            margin-bottom: 20px;
-        }
-
-        .hero-note {
-            color: var(--muted);
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 14px;
-        }
-
-        .section {
-            padding: 24px;
-            margin-bottom: 18px;
-        }
-
-        .section-title {
-            margin: 0 0 16px;
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 23px;
-            letter-spacing: -0.02em;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 14px;
-        }
-
-        .card {
-            padding: 18px;
-            border-radius: 20px;
-            background: #fff;
-            border: 1px solid var(--line);
-        }
-
-        .card h3 {
-            margin: 0 0 8px;
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 18px;
-        }
-
-        .card p {
-            margin: 0;
-            color: #475467;
-            font-size: 15px;
-        }
-
-        .entry-list {
-            display: grid;
-            gap: 12px;
-        }
-
-        .entry {
-            padding: 18px;
-            border-radius: 20px;
-            background: #fff;
-            border: 1px solid var(--line);
-        }
-
-        .entry-meta {
-            margin-bottom: 8px;
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 12px;
-            font-weight: 800;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            color: #98a2b3;
-        }
-
-        .entry-title {
-            margin: 0 0 8px;
-            font-size: 24px;
-            line-height: 1.24;
-        }
-
-        .entry-copy {
-            color: #475467;
-            font-size: 15px;
-        }
-
-        .entry-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 12px;
-        }
-
-        .tag {
-            padding: 6px 10px;
-            border-radius: 999px;
-            background: var(--ink-soft);
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            color: #344054;
-        }
-
-        .cta-row {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 16px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 44px;
-            padding: 0 18px;
-            border-radius: 999px;
-            border: 1px solid var(--line);
-            background: rgba(255,255,255,0.74);
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 14px;
-            font-weight: 800;
-            transition: transform .15s ease, background .15s ease;
-        }
-
-        .btn:hover {
-            transform: translateY(-1px);
-            background: #fff;
-        }
-
-        footer {
-            margin-top: 24px;
-            text-align: center;
-            color: var(--muted);
-            font-family: "Avenir Next", "PingFang SC", sans-serif;
-            font-size: 13px;
-        }
-
-        @media (max-width: 840px) {
-            .grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        @media (max-width: 640px) {
-            .page {
-                padding: 18px 14px 56px;
-            }
-
-            .nav {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-
-            .hero,
-            .section {
-                padding: 20px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solo | Bangyin 公开内容</title>
+  <meta name="description" content="Bangyin 的公开内容入口。阶段记录、资源整理、公开笔记和博客都放在这里。">
+  <meta name="keywords" content="Bangyin,Solo,notes,resources,blog">
+  <link rel="canonical" href="https://solo.bangyin.me/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/brand-system.css">
+  <script src="/assets/site.js" defer></script>
 </head>
 <body>
-    <div class="page">
-        <nav class="nav">
-            <div class="brand">solo.bangyin.me</div>
-            <div class="nav-links">
-                <a class="nav-link" href="https://bangyin.me">返回主站</a>
-                <a class="nav-link" href="https://bangyin.me/course">课程</a>
-                <a class="nav-link" href="https://bangyin.me/tools">工具</a>
-                <a class="nav-link" href="https://bangyin.me/shops">店铺服务</a>
-            </div>
-        </nav>
+  <a class="skip-link" href="#main">
+    <span class="lang-zh">跳到内容</span>
+    <span class="lang-en">Skip to content</span>
+  </a>
 
-        <section class="hero">
-            <div class="eyebrow">公开分享、资源整理与博客入口</div>
-            <h1>这里记录我的分享、我筛出来的公开资源，以及持续更新的博客内容。</h1>
-            <div class="hero-copy">
-                `solo.bangyin.me` 只处理内容表达。
-                它记录你的公开分享、案例拆解、资源收藏、阶段性思考和博客文章。
-                这里不是课程页，也不是工具下载页，而是持续沉淀个人表达和外部内容资产的地方。
-            </div>
-            <div class="hero-note">
-                内容方向：公开分享、精选资源、案例文章、博客更新、阶段性判断。
-            </div>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title">这块内容以后围绕什么沉淀</h2>
-            <div class="grid">
-                <div class="card">
-                    <h3>公开分享</h3>
-                    <p>把你对跨境、电商、AI、工具和业务判断的公开表达沉淀成文，方便外部理解你的方法和视角。</p>
-                </div>
-                <div class="card">
-                    <h3>精选资源</h3>
-                    <p>把你筛选过的公开资源、工具、文章、案例整理出来，让它们不只是聊天记录或临时收藏。</p>
-                </div>
-                <div class="card">
-                    <h3>案例文章</h3>
-                    <p>围绕真实业务场景写案例和复盘，让外部能看见你是如何观察问题、拆解问题和做决策的。</p>
-                </div>
-                <div class="card">
-                    <h3>博客更新</h3>
-                    <p>把长期有效、值得反复引用的内容变成博客栏目，形成持续增长的个人内容资产。</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="section">
-            <h2 class="section-title">推荐的内容入口形式</h2>
-            <div class="entry-list">
-                <article class="entry">
-                    <div class="entry-meta">栏目 01 · 公开分享</div>
-                    <h3 class="entry-title">我为什么判断未来最值得投入的，不是更多零散功能，而是一套稳定的插件体系</h3>
-                    <div class="entry-copy">
-                        这类文章负责公开表达你的判断标准，让别人先理解你的思路，而不是只看到最后的产品表面。
-                    </div>
-                    <div class="entry-tags">
-                        <span class="tag">公开分享</span>
-                        <span class="tag">产品判断</span>
-                        <span class="tag">插件体系</span>
-                    </div>
-                </article>
-                <article class="entry">
-                    <div class="entry-meta">栏目 02 · 资源整理</div>
-                    <h3 class="entry-title">我最近筛出来最值得看的 10 个公开资源，以及它们分别能帮你解决什么问题</h3>
-                    <div class="entry-copy">
-                        这类内容适合沉淀你的筛选能力。资源本身不是价值，你怎么判断哪些值得看，才是价值。
-                    </div>
-                    <div class="entry-tags">
-                        <span class="tag">公开资源</span>
-                        <span class="tag">信息筛选</span>
-                        <span class="tag">收藏整理</span>
-                    </div>
-                </article>
-                <article class="entry">
-                    <div class="entry-meta">栏目 03 · 博客文章</div>
-                    <h3 class="entry-title">为什么我把课程、工具和博客拆开，而不是继续全部堆在一个主页里</h3>
-                    <div class="entry-copy">
-                        这类文章承担品牌表达和结构解释。它让外部知道你的系统不是杂乱堆叠，而是有清晰信息架构的。
-                    </div>
-                    <div class="entry-tags">
-                        <span class="tag">博客</span>
-                        <span class="tag">个人品牌</span>
-                        <span class="tag">信息架构</span>
-                    </div>
-                </article>
-            </div>
-            <div class="cta-row">
-                <a class="btn" href="https://bangyin.me">回到 bangyin.me</a>
-                <a class="btn" href="https://bangyin.me/course">查看课程页</a>
-                <a class="btn" href="https://bangyin.me/tools">查看软件中心</a>
-            </div>
-        </section>
-
-        <footer>
-            <div>solo.bangyin.me 是邦印的内容入口，用来沉淀公开分享、资源与博客。</div>
-            <div style="margin-top:8px;">© 2026 Bangyin. All rights reserved.</div>
-        </footer>
+  <nav class="by-nav" aria-label="Primary">
+    <div class="by-shell by-nav-shell">
+      <a class="by-brand" href="https://bangyin.me">Bangyin</a>
+      <div class="by-nav-group">
+        <div class="by-nav-links">
+          <a class="by-nav-link" href="https://bangyin.me/">
+            <span class="lang-zh">首页</span>
+            <span class="lang-en">Home</span>
+          </a>
+          <a class="by-nav-link" href="https://bangyin.me/course/">
+            <span class="lang-zh">课程</span>
+            <span class="lang-en">Course</span>
+          </a>
+          <a class="by-nav-link" href="https://bangyin.me/tools/">
+            <span class="lang-zh">工具</span>
+            <span class="lang-en">Tools</span>
+          </a>
+          <a class="by-nav-link" href="https://bangyin.me/shops/">
+            <span class="lang-zh">店铺</span>
+            <span class="lang-en">Shops</span>
+          </a>
+          <a class="by-nav-link is-current" href="/" aria-current="page">
+            <span class="lang-zh">Solo</span>
+            <span class="lang-en">Solo</span>
+          </a>
+        </div>
+        <div class="by-lang-switch" aria-label="language switch">
+          <button class="by-lang-button" type="button" data-lang-trigger="zh">中文</button>
+          <button class="by-lang-button" type="button" data-lang-trigger="en">EN</button>
+        </div>
+      </div>
     </div>
+  </nav>
+
+  <main id="main" class="by-main">
+    <section class="by-hero">
+      <div class="by-hero-glow"></div>
+      <div class="by-hero-glow-secondary"></div>
+      <div class="by-shell by-hero-grid">
+        <div>
+          <div class="by-kicker">Bangyin Solo</div>
+          <h1 class="by-display">
+            <span class="lang-zh">
+              <span class="by-display-line">把公开内容</span>
+              <span class="by-display-line">放到一条线上</span>
+            </span>
+            <span class="lang-en">
+              <span class="by-display-line">One place for</span>
+              <span class="by-display-line">public material</span>
+            </span>
+          </h1>
+          <p class="by-lead">
+            <span class="lang-zh">视频更新、阶段记录、公开笔记和资源索引都放在这里。Solo 不讲完整路径，它只负责把值得公开留下来的东西整理好。</span>
+            <span class="lang-en">Video updates, build logs, public notes, and resource indexes all live here. Solo does not explain the whole path. It keeps the public material organized.</span>
+          </p>
+          <div class="by-actions">
+            <a class="by-btn by-btn-primary" href="#columns">
+              <span class="lang-zh">看三个栏目</span>
+              <span class="lang-en">View the columns</span>
+            </a>
+            <a class="by-btn by-btn-secondary" href="https://bangyin.me/">
+              <span class="lang-zh">回主站</span>
+              <span class="lang-en">Back to Bangyin</span>
+            </a>
+          </div>
+          <ul class="by-proof" aria-label="Highlights">
+            <li>
+              <span class="lang-zh">阶段记录</span>
+              <span class="lang-en">Build logs</span>
+            </li>
+            <li>
+              <span class="lang-zh">工具笔记</span>
+              <span class="lang-en">Tool notes</span>
+            </li>
+            <li>
+              <span class="lang-zh">公开资源</span>
+              <span class="lang-en">Public resources</span>
+            </li>
+          </ul>
+        </div>
+
+        <aside class="by-panel">
+          <div class="by-panel-head">
+            <div>
+              <div class="by-panel-label">
+                <span class="lang-zh">公开目录</span>
+                <span class="lang-en">Public index</span>
+              </div>
+              <div class="by-panel-title">
+                <span class="lang-zh">Solo 现在放这三类内容</span>
+                <span class="lang-en">Solo currently holds three content types</span>
+              </div>
+            </div>
+          </div>
+          <div class="by-note-list">
+            <div class="by-note-item">
+              <div class="by-index">01</div>
+              <div>
+                <h3>
+                  <span class="lang-zh">笔记</span>
+                  <span class="lang-en">Notes</span>
+                </h3>
+                <p>
+                  <span class="lang-zh">记录判断、阶段变化和实际做法。</span>
+                  <span class="lang-en">Records of judgment, stage changes, and how the work was actually done.</span>
+                </p>
+              </div>
+            </div>
+            <div class="by-note-item">
+              <div class="by-index">02</div>
+              <div>
+                <h3>
+                  <span class="lang-zh">资源</span>
+                  <span class="lang-en">Resources</span>
+                </h3>
+                <p>
+                  <span class="lang-zh">整理那些值得保留、能反复引用的公开材料。</span>
+                  <span class="lang-en">Public material worth keeping and referencing repeatedly.</span>
+                </p>
+              </div>
+            </div>
+            <div class="by-note-item">
+              <div class="by-index">03</div>
+              <div>
+                <h3>
+                  <span class="lang-zh">博客</span>
+                  <span class="lang-en">Blog</span>
+                </h3>
+                <p>
+                  <span class="lang-zh">放更完整的长文输出，而不是碎片更新。</span>
+                  <span class="lang-en">Long-form writing instead of scattered short updates.</span>
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="by-section by-section-soft" id="columns">
+      <div class="by-shell">
+        <div class="by-section-head">
+          <div class="by-kicker">
+            <span class="lang-zh">三个栏目</span>
+            <span class="lang-en">Three columns</span>
+          </div>
+          <h2 class="by-section-title">
+            <span class="lang-zh">这里不做营销，只做整理</span>
+            <span class="lang-en">This is not a marketing page, it is an organized public surface</span>
+          </h2>
+          <p class="by-section-copy">
+            <span class="lang-zh">每个区块都只回答一个问题：这里会放什么内容。</span>
+            <span class="lang-en">Each block answers one simple question: what kind of content lives here.</span>
+          </p>
+        </div>
+
+        <div class="by-card-grid by-card-grid-three">
+          <article class="by-card">
+            <div class="by-card-label">
+              <span class="lang-zh">栏目 01</span>
+              <span class="lang-en">Column 01</span>
+            </div>
+            <h3 class="by-card-title">
+              <span class="lang-zh">笔记</span>
+              <span class="lang-en">Notes</span>
+            </h3>
+            <p class="by-card-copy">
+              <span class="lang-zh">记录阶段判断、产品研究、流程变化和那些值得留下来的中间结论。</span>
+              <span class="lang-en">Stage judgments, product research, workflow changes, and intermediate conclusions worth preserving.</span>
+            </p>
+          </article>
+
+          <article class="by-card">
+            <div class="by-card-label">
+              <span class="lang-zh">栏目 02</span>
+              <span class="lang-en">Column 02</span>
+            </div>
+            <h3 class="by-card-title">
+              <span class="lang-zh">资源</span>
+              <span class="lang-en">Resources</span>
+            </h3>
+            <p class="by-card-copy">
+              <span class="lang-zh">整理公开可用的链接、资料和后续可能反复引用的素材。</span>
+              <span class="lang-en">Useful public links, references, and materials that may be cited again later.</span>
+            </p>
+          </article>
+
+          <article class="by-card">
+            <div class="by-card-label">
+              <span class="lang-zh">栏目 03</span>
+              <span class="lang-en">Column 03</span>
+            </div>
+            <h3 class="by-card-title">
+              <span class="lang-zh">博客</span>
+              <span class="lang-en">Blog</span>
+            </h3>
+            <p class="by-card-copy">
+              <span class="lang-zh">适合放完整观点、拆解文章和公开长文，不再混在短更新里。</span>
+              <span class="lang-en">Longer viewpoints, breakdowns, and essays live here instead of being buried in short updates.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="by-section">
+      <div class="by-shell">
+        <div class="by-section-head">
+          <div class="by-kicker">
+            <span class="lang-zh">最近内容方向</span>
+            <span class="lang-en">Recent directions</span>
+          </div>
+          <h2 class="by-section-title">
+            <span class="lang-zh">当前更可能在这里看到什么</span>
+            <span class="lang-en">What you are more likely to see here now</span>
+          </h2>
+          <p class="by-section-copy">
+            <span class="lang-zh">不是所有内容都同时更新，当前公开内容主要集中在这 3 条线上。</span>
+            <span class="lang-en">Not every stream updates at once. These are the three directions currently most likely to show up here.</span>
+          </p>
+        </div>
+
+        <div class="by-card-grid by-card-grid-three">
+          <article class="by-card">
+            <div class="by-card-label">
+              <span class="lang-zh">方向 01</span>
+              <span class="lang-en">Direction 01</span>
+            </div>
+            <h3 class="by-card-title">
+              <span class="lang-zh">市场笔记</span>
+              <span class="lang-en">Market notes</span>
+            </h3>
+            <p class="by-card-copy">
+              <span class="lang-zh">围绕产品、价格、需求变化，记录哪些判断值得继续跟踪。</span>
+              <span class="lang-en">Notes around products, pricing, and demand shifts, focusing on judgments worth tracking.</span>
+            </p>
+          </article>
+
+          <article class="by-card">
+            <div class="by-card-label">
+              <span class="lang-zh">方向 02</span>
+              <span class="lang-en">Direction 02</span>
+            </div>
+            <h3 class="by-card-title">
+              <span class="lang-zh">工具笔记</span>
+              <span class="lang-en">Tool notes</span>
+            </h3>
+            <p class="by-card-copy">
+              <span class="lang-zh">把值得留下的工具和小型工作流记录成可以重复查看的内容。</span>
+              <span class="lang-en">Tools and compact workflows documented in a way that stays reusable.</span>
+            </p>
+          </article>
+
+          <article class="by-card">
+            <div class="by-card-label">
+              <span class="lang-zh">方向 03</span>
+              <span class="lang-en">Direction 03</span>
+            </div>
+            <h3 class="by-card-title">
+              <span class="lang-zh">构建笔记</span>
+              <span class="lang-en">Build notes</span>
+            </h3>
+            <p class="by-card-copy">
+              <span class="lang-zh">记录正在发生的变化，而不是只放最后结果。</span>
+              <span class="lang-en">Changes in progress are recorded here, not only the final result.</span>
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="by-contact-band">
+      <div class="by-shell">
+        <div class="by-contact-panel">
+          <div class="by-contact-copy">
+            <div class="by-kicker">
+              <span class="lang-zh">回到主站</span>
+              <span class="lang-en">Back to Bangyin</span>
+            </div>
+            <h2 class="by-section-title">
+              <span class="lang-zh">需要完整路径时，回 Bangyin 主站</span>
+              <span class="lang-en">Return to Bangyin when you need the full path</span>
+            </h2>
+            <p class="by-section-copy">
+              <span class="lang-zh">Solo 只放公开内容。要看课程、工具或店铺方案，直接回主站选路。</span>
+              <span class="lang-en">Solo only holds public material. For courses, tools, or shop setup, go back to the main Bangyin site and pick the path there.</span>
+            </p>
+            <div class="by-actions">
+              <a class="by-btn by-btn-primary" href="https://bangyin.me/">
+                <span class="lang-zh">回首页</span>
+                <span class="lang-en">Go home</span>
+              </a>
+              <a class="by-btn by-btn-secondary" href="https://bangyin.me/tools/">
+                <span class="lang-zh">看工具</span>
+                <span class="lang-en">View tools</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="by-contact-side">
+            <div class="by-contact-grid" style="grid-template-columns: 1fr;">
+              <a class="by-contact-card" href="https://bangyin.me/course/">
+                <div class="by-contact-label">
+                  <span class="lang-zh">课程</span>
+                  <span class="lang-en">Course</span>
+                </div>
+                <span class="by-contact-value">
+                  <span class="lang-zh">系统学 Etsy</span>
+                  <span class="lang-en">Learn Etsy</span>
+                </span>
+                <div class="by-contact-note">
+                  <span class="lang-zh">按完整经营链路学习，先判断，再动作。</span>
+                  <span class="lang-en">Learn the full operating chain and put judgment before action.</span>
+                </div>
+              </a>
+              <a class="by-contact-card" href="https://bangyin.me/tools/">
+                <div class="by-contact-label">
+                  <span class="lang-zh">工具</span>
+                  <span class="lang-en">Tools</span>
+                </div>
+                <span class="by-contact-value">
+                  <span class="lang-zh">把重复动作做快</span>
+                  <span class="lang-en">Speed up repetitive work</span>
+                </span>
+                <div class="by-contact-note">
+                  <span class="lang-zh">消息、订单、定价和独立工具都从这里进。</span>
+                  <span class="lang-en">Messages, orders, pricing, and standalone tools all start there.</span>
+                </div>
+              </a>
+              <a class="by-contact-card" href="https://bangyin.me/shops/">
+                <div class="by-contact-label">
+                  <span class="lang-zh">店铺</span>
+                  <span class="lang-en">Shops</span>
+                </div>
+                <span class="by-contact-value">
+                  <span class="lang-zh">先把店铺开稳</span>
+                  <span class="lang-en">Stabilize the shop first</span>
+                </span>
+                <div class="by-contact-note">
+                  <span class="lang-zh">如果还没把基础盘搭稳，先看店铺起步方案。</span>
+                  <span class="lang-en">If the basic setup is not stable yet, start with the shop setup page.</span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="by-footer">
+    <div class="by-shell by-footer-shell">
+      <a class="by-brand" href="https://bangyin.me">Bangyin</a>
+      <p class="by-footer-copy">© 2026 Bangyin. Public notes, resources, and build logs.</p>
+    </div>
+  </footer>
 </body>
 </html>
